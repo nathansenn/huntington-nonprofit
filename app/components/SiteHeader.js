@@ -7,6 +7,7 @@ const navLinks = [
   { href: "/science", label: "The Science" },
   { href: "/research", label: "Research" },
   { href: "/resources", label: "Resources" },
+  { href: "/blog", label: "Blog" },
   { href: "/get-involved", label: "Get Involved" },
 ];
 
