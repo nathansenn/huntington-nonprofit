@@ -12,6 +12,26 @@ export const findingsMeta = {
 
 export const findings = [
   {
+    slug: "how-we-stress-test-our-own-research",
+    title: "How we stress-test our own research — and what we got wrong",
+    date: "2026-06-28",
+    tags: ["method", "open science", "honesty"],
+    summary:
+      "We used AI to model possible routes to an HD cure — then deliberately tried to break our own work with an adversarial panel of expert critiques and a computational test battery. It worked: our model over-predicted, and here we publish the correction. This is how open, honest research is supposed to look.",
+    points: [
+      "Our pipeline is AI synthesis → adversarial verification → human review → open publication. Nothing is called a finding until independent AI 'reviewer' agents and a human have tried to break it against primary sources.",
+      "We built two models grounded in real human genetics: one on slowing the somatic growth of the CAG repeat (the MSH3/mismatch-repair axis), and one on silently re-inserting stabilizing interruptions into the repeat by base editing.",
+      "We then convened a panel of ten expert lenses, ran six for-and-against debates, and executed a benchmarked computational test battery designed to find flaws.",
+      "The honest result: the direction held — human genetics genuinely supports that slowing expansion should delay onset — but our model's MAGNITUDE was wrong. It predicted decades of delay, while real people carrying expansion-slowing gene variants have their onset delayed by only about 1–6 years. We over-predicted by roughly 10–20×, and we corrected it.",
+      "The lesson we publish by: a model that 'predicts a cure' is a hypothesis to test, never a promise. The decisive real-world test is a trial that measures whether slowing the repeat's growth actually produces a proportional clinical benefit — that has not been done yet in people.",
+    ],
+    sources: [
+      { text: "Flower et al. — MSH3 variant delays HD onset ~1 year (Brain, 2019)", url: "https://pubmed.ncbi.nlm.nih.gov/31504240/" },
+      { text: "GeM-HD Consortium — DNA-repair modifiers of HD onset (Cell, 2019)", url: "https://pubmed.ncbi.nlm.nih.gov/31398342/" },
+      { text: "Langbehn et al. — CAG length and age-of-onset model (Clin Genet, 2004)", url: "https://pubmed.ncbi.nlm.nih.gov/15025718/" },
+    ],
+  },
+  {
     slug: "hd-treatment-pipeline-june-2026",
     title: "The Huntington's disease treatment pipeline — where things stand",
     date: "2026-06-28",

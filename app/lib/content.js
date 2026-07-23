@@ -20,7 +20,7 @@ export const therapeuticPrograms = [
     status: "trial",
     statusLabel: "Phase 3 enrolling",
     detail:
-      "An oral huntingtin-lowering drug. In a 24-month interim look at an open-label extension (April 2026), the higher (10 mg) dose showed roughly 52% slowing on the cUHDRS scale in Stage 2 patients versus a matched natural-history comparison — the lower dose showed about 28%. These are early interim signals, reported without formal statistical testing and compared to natural history rather than a placebo group. The pivotal Phase 3 trial (INVEST-HD, ~770 patients), now run by Novartis, is enrolling, with a readout expected around 2030.",
+      "An oral huntingtin-lowering drug. It measurably lowers the mutant huntingtin protein (about 40% in spinal fluid at the 10 mg dose), and a 24-month interim analysis reported dose-dependent slowing of clinical decline on the cUHDRS scale versus a matched natural-history comparison. These are early, interim, externally-controlled signals — not results from a randomized, placebo-controlled trial. The pivotal Phase 3 trial (INVEST-HD, ~770 patients), now run by Novartis, is enrolling, with a readout expected around 2030 — that randomized study is what would confirm a clinical benefit.",
   },
   {
     name: "SKY-0515",
