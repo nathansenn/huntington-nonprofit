@@ -12,6 +12,27 @@ export const findingsMeta = {
 
 export const findings = [
   {
+    slug: "can-an-existing-drug-be-repurposed-for-hd",
+    title: "We searched for an existing drug that could slow HD. We found none.",
+    date: "2026-07-24",
+    tags: ["drug repurposing", "negative result", "safety"],
+    summary:
+      "Repurposing an already-approved drug would be the fastest route to a treatment. So we ran a systematic AI-assisted search and adversarially checked every candidate. Almost all of them failed — and we're publishing that negative result, because an honest 'no' is worth more than a hopeful story that falls apart.",
+    points: [
+      "Of the candidates we examined, seven had already been tested in people with HD and FAILED: creatine, coenzyme Q10, minocycline, riluzole, cysteamine, laquinimod, and pridopidine. Several were large, well-run trials. None slowed the disease.",
+      "The most important cautionary tale is branaplam. It worked on target — it lowered mutant huntingtin in people — and was stopped anyway because most treated participants developed signs of nerve damage. Hitting the target is not the same as helping the person.",
+      "The most-discussed repurposing idea online — risdiplam, an approved drug for spinal muscular atrophy — does not survive scrutiny. Reaching the level needed to affect the HD-related target would require roughly ten times the approved dose, against an animal toxicity margin at about one times that dose, in the same chemical family as branaplam. Nobody with HD should take it.",
+      "What survived is honest but early: four laboratory directions, all preclinical, none obtainable. The strongest is a molecule that binds the misfolded DNA directly and actually made repeats CONTRACT in mice — but only when infused straight into the brain, with no human data at all.",
+      "A safety note we want families to hear plainly: none of these is a treatment, none should be taken for HD, and if anyone offers to sell you one of them, it is a scam.",
+    ],
+    sources: [
+      { text: "CREST-E creatine trial — halted for futility (Neurology, 2017)", url: "https://pubmed.ncbi.nlm.nih.gov/28202700/" },
+      { text: "2CARE coenzyme Q10 trial — stopped early for futility (Neurology, 2017)", url: "https://pubmed.ncbi.nlm.nih.gov/28821652/" },
+      { text: "PROOF-HD pridopidine Phase 3 — missed endpoints (Nature Medicine, 2025)", url: "https://www.nature.com/articles/s41591-025-03920-3" },
+      { text: "Naphthyridine-azaquinolone induces repeat contractions in mice (Nature Genetics, 2020)", url: "https://www.nature.com/articles/s41588-019-0575-8" },
+    ],
+  },
+  {
     slug: "how-we-stress-test-our-own-research",
     title: "How we stress-test our own research — and what we got wrong",
     date: "2026-06-28",
@@ -40,7 +61,7 @@ export const findings = [
       "There is still no cure and no approved therapy that slows HD — but the pipeline is the most active in the disease's history. Here's an honest map of what's furthest along, what's newest, and what each result really shows.",
     points: [
       "AMT-130 (uniQure) is the furthest along: a one-time gene therapy that showed ~75% slowing of decline at 36 months (p=0.003) versus an external control in a small Phase I/II. In June 2026 the FDA agreed those data could anchor an accelerated-approval filing planned for around Q3 2026. Not yet approved.",
-      "Several drugs lower the huntingtin protein: votoplam (oral, Phase 3 INVEST-HD enrolling), ION993 (a next-generation allele-selective ASO now in Phase 1), WVE-003 (allele-selective, for ~40% of patients), and tominersen (Phase 2 ongoing, no results yet).",
+      "Several drugs lower the huntingtin protein: votoplam (oral, Phase 3 INVEST-HD enrolling) and WVE-003 (allele-selective, for ~40% of patients). UPDATE, July 2026: Roche discontinued both tominersen and ION993 — tominersen lowered the protein and a marker of nerve damage but did NOT slow the disease, reinforcing that a moving biomarker is not a benefit.",
       "A newer strategy targets the repeat's own growth: SKY-0515 (Skyhawk) lowers both huntingtin and the repair gene PMS1 and reported up to ~69% huntingtin lowering in a 2026 interim readout; MSH3-lowering drugs are still preclinical.",
       "hNSC-01 (UC Irvine) is the first stem-cell therapy for HD to reach people, with the first participant dosed in May 2026 — a very early safety study.",
       "Not everything works: the Phase 3 pridopidine trial (PROOF-HD) missed its goals in 2025. We report the setbacks alongside the progress.",
