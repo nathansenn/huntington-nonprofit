@@ -4,6 +4,7 @@ import { pageMeta, articleLd, breadcrumbLd, SITE_URL } from "../lib/seo";
 import {
   findings,
   findingsMeta,
+  predictionStatusLabel,
   impactTiers,
   openSciencePledge,
 } from "../lib/findings";
@@ -190,12 +191,46 @@ export default function ResearchPage() {
                 </div>
                 <h3 style={{ marginTop: 0 }}>{f.title}</h3>
                 <p style={{ color: "var(--ink-soft)" }}>{f.summary}</p>
-                <h4 style={{ margin: "14px 0 8px" }}>What we found</h4>
-                <ul style={{ margin: "0 0 14px", paddingLeft: "20px", color: "var(--ink-soft)" }}>
-                  {f.points.map((p, i) => (
-                    <li key={i} style={{ marginBottom: "8px" }}>{p}</li>
-                  ))}
-                </ul>
+
+                <div className="finding-step">
+                  <h4>What we tested</h4>
+                  <ul>
+                    {f.tested.map((t, i) => (
+                      <li key={i}>{t}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="finding-step">
+                  <h4>What we actually found</h4>
+                  <ul>
+                    {f.results.map((r, i) => (
+                      <li key={i}>{r}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="finding-prediction">
+                  <div className="prediction-head">
+                    <h4>What we now predict</h4>
+                    <span className={`tag ${predictionStatusLabel[f.status].cls}`}>
+                      {predictionStatusLabel[f.status].label}
+                    </span>
+                  </div>
+                  <p>
+                    <strong>If someone runs this test:</strong> {f.prediction.test}
+                  </p>
+                  <p className="mb-0">
+                    <strong>We expect this result:</strong> {f.prediction.expect}
+                  </p>
+                </div>
+
+                {f.honestNote && (
+                  <p className="finding-note">
+                    <strong>Important:</strong> {f.honestNote}
+                  </p>
+                )}
+
                 <details>
                   <summary style={{ cursor: "pointer", fontWeight: 600, color: "var(--brand)" }}>
                     Sources ({f.sources.length})
