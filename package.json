@@ -9,7 +9,11 @@
     "start": "node .next/standalone/server.js",
     "lint": "next lint",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "engine:validate": "node research-engine/grade.mjs --validate",
+    "engine:grade": "node research-engine/grade.mjs",
+    "engine:calibration": "node research-engine/calibration.mjs",
+    "engine:check": "npm run engine:validate && npm run engine:calibration && npm test"
   },
   "dependencies": {
     "next": "^16.1.6",
