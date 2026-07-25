@@ -1,0 +1,81 @@
+name: Research watchdog
+
+# Runs continuously without consuming AI credits.
+#
+# Its job is to catch, automatically and every day, the failure mode that
+# actually hurt us once: a study we tell families about quietly stops
+# recruiting, or is terminated, while our page still presents it as open.
+#
+# If it finds a critical mismatch it fails the run and opens an issue, so a
+# human (or an AI surveillance sweep) is prompted to fix the site.
+
+on:
+  schedule:
+    # 07:12 UTC daily — deliberately off the hour to avoid the global spike.
+    - cron: "12 7 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "app/lib/trials.js"
+      - "research-engine/**"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  integrity:
+    name: Engine integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - name: Benchmark is well-formed
+        run: npm run engine:validate
+      - name: Prediction ledger is valid
+        run: npm run engine:calibration
+      - name: Site integrity + engine tests
+        run: npm test
+
+  trials:
+    name: Trial-status watchdog
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check every published study against ClinicalTrials.gov
+        id: watchdog
+        run: |
+          set +e
+          node research-engine/trial-watchdog.mjs | tee watchdog.txt
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+      - name: Open an issue if a study we publish has stopped
+        if: steps.watchdog.outputs.status != '0'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('watchdog.txt', 'utf8');
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: '⛔ Trial status mismatch — a study we publish may have stopped',
+              body: [
+                'The daily watchdog found a study on our site whose registry status no longer matches how we present it.',
+                '',
+                'Families could be pointed toward a study that is no longer running. Please review `app/lib/trials.js`.',
+                '',
+                '```',
+                body.trim(),
+                '```',
+              ].join('\n'),
+              labels: ['safety', 'automated'],
+            });
+      - name: Fail the run so the mismatch is visible
+        if: steps.watchdog.outputs.status != '0'
+        run: exit 1
