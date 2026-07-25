@@ -146,7 +146,7 @@ export const trials = [
     sponsor: "Skyhawk Therapeutics · Phase 2/3",
     what: "Tests an oral drug that lowers both the huntingtin protein and PMS1 — a gene that helps drive the CAG repeat's growth. One of the first trials aimed at the somatic-expansion mechanism.",
     eligibility:
-      "Adults 25+ with a confirmed genetic test (CAG 40+) and early-to-moderate symptoms. The Americas cohort (Argentina, Brazil, Canada, Chile, Georgia) is recruiting; the original Australia/New Zealand study is no longer taking new participants.",
+      "Adults 25+ with a confirmed genetic test (CAG 40+) and early-to-moderate symptoms. Checked against the registry in July 2026: of 19 listed sites, 9 are recruiting — 5 in Argentina, 2 in Georgia (the country, not the US state), 1 in Brazil, 1 in Chile. The single Canadian site has not opened yet. In July 2026 regulators accepted applications to open the trial in the US, Canada and the UK — that is permission to run a trial, not approval of a drug, and sites are not open yet. If you are in the US, Canada or the UK, don't assume it's closed to you: ask via the study's registry contact or an HD specialist centre. The earlier Australia/New Zealand study has finished enrolling.",
     situations: ["diagnosed"],
     stages: ["early", "mid"],
     includesMinors: false,
@@ -223,6 +223,20 @@ export const trials = [
     statusLabel: "Recruiting",
     tagClass: "tag-trial",
     url: "https://clinicaltrials.gov/study/NCT07536061",
+  },
+  {
+    id: "precise-hd",
+    name: "PRECISE-HD (pridopidine)",
+    sponsor: "Prilenia / Ferrer · Phase 3",
+    what: "A second, confirmatory Phase 3 of pridopidine — a drug whose first Phase 3 (PROOF-HD) missed its goals in 2025 and was declined by European regulators. This trial tests a narrower idea taken from re-analysing that failed trial: that people not taking antidopaminergic medication may have fared better. That is a hypothesis formed after the results were known, not an established benefit — most such subgroups don't hold up. It is, however, a proper randomised placebo-controlled test of it.",
+    eligibility:
+      "Adults with early-to-mid HD who are NOT taking antidopaminergic medication (a strict requirement — do not stop any medication to qualify; that is a decision for your own doctor). About 400 participants, 52 weeks against placebo. The sponsor announced in July 2026 that US recruitment had begun, but the registry still lists no sites — contact the sponsor or an HD specialist centre rather than assuming a site is near you.",
+    situations: ["diagnosed"],
+    stages: ["early", "mid"],
+    includesMinors: false,
+    statusLabel: "Sponsor says recruiting · no sites listed yet",
+    tagClass: "tag-preclin",
+    url: "https://clinicaltrials.gov/study/NCT07609108",
   },
   {
     id: "amt-130",

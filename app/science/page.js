@@ -265,7 +265,11 @@ export default function SciencePage() {
               <strong>We report the setbacks too.</strong> Not everything works: in 2025 the Phase 3
               trial of <strong>pridopidine</strong> (PROOF-HD) missed its goals, and European
               regulators declined the application. Honest science means sharing the disappointments
-              as clearly as the breakthroughs.
+              as clearly as the breakthroughs. That said, the story continued: in July 2026 a second
+              Phase 3 (PRECISE-HD) began, testing pridopidine again in a narrower group — people not
+              taking antidopaminergic medication. That idea came from re-analysing the failed trial
+              after the results were known, and most subgroups found that way do not hold up. It is a
+              genuine randomised test of the question, and we&rsquo;ll report what it finds either way.
             </p>
           </div>
         </div>

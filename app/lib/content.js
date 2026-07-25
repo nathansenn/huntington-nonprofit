@@ -29,7 +29,7 @@ export const therapeuticPrograms = [
     status: "trial",
     statusLabel: "Phase 1/2 — interim data",
     detail:
-      "One of the most advanced newer entrants, and the first to combine two strategies in a single oral drug: lowering the huntingtin protein and reducing PMS1, a DNA-repair gene that helps drive the somatic expansion of the CAG repeat. A 12-month interim readout (June 2026) reported sustained mutant-huntingtin lowering of up to ~69%, with the Phase 2/3 portion (FALCON-HD, 144 participants) fully enrolled ahead of schedule. It has FDA Fast Track designation. Promising early signals — efficacy on the disease itself is not yet established.",
+      "One of the most advanced newer entrants, and the first to combine two strategies in a single oral drug: lowering the huntingtin protein and reducing PMS1, a DNA-repair gene that helps drive the somatic expansion of the CAG repeat. A 12-month interim readout (June 2026) reported sustained mutant-huntingtin lowering of up to ~69% — though from a small number of participants, and compared against a matched natural-history group rather than a placebo arm. The earlier Australia/New Zealand study has finished enrolling, but the larger worldwide FALCON-HD study (400 participants, randomised and placebo-controlled) is still recruiting and still adding countries. It has FDA Fast Track designation. Promising early signals — efficacy on the disease itself is not yet established.",
   },
   {
     name: "WVE-003",
