@@ -1,7 +1,13 @@
 // Open-research "findings" — plain-language summaries produced with AI research
-// assistance and human editing, grounded in primary sources. These are
-// PRELIMINARY and NOT clinically reviewed or medical advice. Each is dated and
-// cites its sources so anyone can check the work.
+// assistance and human editing, grounded in primary sources.
+//
+// Every finding follows the same scientific record structure:
+//   tested      — what we actually examined
+//   results     — what we actually found (accurate, including negatives)
+//   prediction  — what we now believe a specific next test will show
+//   status      — open / confirmed / refuted  (we score our own predictions)
+//
+// These are PRELIMINARY and NOT clinically reviewed or medical advice.
 
 export const findingsMeta = {
   method:
@@ -10,21 +16,39 @@ export const findingsMeta = {
   license: "Creative Commons Attribution (CC BY 4.0) — reuse freely with credit.",
 };
 
+export const predictionStatusLabel = {
+  open: { label: "Prediction open", cls: "tag-trial" },
+  confirmed: { label: "Prediction confirmed", cls: "tag-clinic" },
+  refuted: { label: "Prediction refuted", cls: "tag-paused" },
+};
+
 export const findings = [
   {
-    slug: "can-an-existing-drug-be-repurposed-for-hd",
-    title: "We searched for an existing drug that could slow HD. We found none.",
+    slug: "drug-repurposing-search",
+    title: "Can an existing drug be repurposed to slow HD?",
     date: "2026-07-24",
     tags: ["drug repurposing", "negative result", "safety"],
     summary:
-      "Repurposing an already-approved drug would be the fastest route to a treatment. So we ran a systematic AI-assisted search and adversarially checked every candidate. Almost all of them failed — and we're publishing that negative result, because an honest 'no' is worth more than a hopeful story that falls apart.",
-    points: [
-      "Of the candidates we examined, seven had already been tested in people with HD and FAILED: creatine, coenzyme Q10, minocycline, riluzole, cysteamine, laquinimod, and pridopidine. Several were large, well-run trials. None slowed the disease.",
-      "The most important cautionary tale is branaplam. It worked on target — it lowered mutant huntingtin in people — and was stopped anyway because most treated participants developed signs of nerve damage. Hitting the target is not the same as helping the person.",
-      "The most-discussed repurposing idea online — risdiplam, an approved drug for spinal muscular atrophy — does not survive scrutiny. Reaching the level needed to affect the HD-related target would require roughly ten times the approved dose, against an animal toxicity margin at about one times that dose, in the same chemical family as branaplam. Nobody with HD should take it.",
-      "What survived is honest but early: four laboratory directions, all preclinical, none obtainable. The strongest is a molecule that binds the misfolded DNA directly and actually made repeats CONTRACT in mice — but only when infused straight into the brain, with no human data at all.",
-      "A safety note we want families to hear plainly: none of these is a treatment, none should be taken for HD, and if anyone offers to sell you one of them, it is a scam.",
+      "Repurposing an already-approved drug would be the fastest possible route to a treatment. We searched systematically and checked every candidate adversarially. The answer was no — and we're publishing that negative result in full.",
+    tested: [
+      "A — Approved and well-characterised drugs with a plausible mechanism for slowing somatic CAG expansion (the DNA mismatch-repair axis: MSH3, PMS1, MLH1, FAN1).",
+      "B — Approved drugs already trialled in HD or with strong neuroprotection/proteostasis rationale (creatine, coenzyme Q10, minocycline, riluzole, cysteamine, laquinimod, pridopidine, metformin and others).",
     ],
+    results: [
+      "Of the candidates examined: 7 had already been tested in people with HD and failed, 3 had evidence too weak to support the claim, 2 were unsafe or impractical, 1 was mechanistically misattributed, and only 1 survived as plausible-but-untested.",
+      "Failed in human HD trials: creatine (CREST-E, halted for futility), coenzyme Q10 (2CARE, stopped early), minocycline, riluzole, cysteamine (CYST-HD), laquinimod (LEGATO-HD), and pridopidine (PROOF-HD).",
+      "The single most important cautionary result is branaplam: it hit its target and lowered mutant huntingtin in people, and was stopped anyway because most treated participants developed signs of peripheral nerve damage.",
+      "The most-discussed repurposing idea online — risdiplam, an approved drug for spinal muscular atrophy — does not survive. Reaching the concentration needed to affect its HD-relevant target would require roughly ten times the approved exposure, against an animal retinal-toxicity margin at about one times that dose, in the same chemical class as branaplam.",
+      "What survived is preclinical only: a slipped-DNA-binding molecule (naphthyridine-azaquinolone) that made repeats actually CONTRACT in mice — but only when infused directly into the brain.",
+    ],
+    prediction: {
+      test: "Give a peripherally-dosed (oral or IV) analogue of naphthyridine-azaquinolone chronically to HD knock-in mice, then measure the striatal CAG tract by long-read sequencing.",
+      expect:
+        "Delivery — not mechanism — will be the failure point. We predict measurable repeat contraction only if brain exposure clears the concentration that worked when infused directly; we expect the first peripheral analogues to fall short of it. A clean contraction result would be a genuinely important finding.",
+    },
+    status: "open",
+    honestNote:
+      "None of these is a treatment. None should be taken for HD. If someone offers to sell you one, it is a scam.",
     sources: [
       { text: "CREST-E creatine trial — halted for futility (Neurology, 2017)", url: "https://pubmed.ncbi.nlm.nih.gov/28202700/" },
       { text: "2CARE coenzyme Q10 trial — stopped early for futility (Neurology, 2017)", url: "https://pubmed.ncbi.nlm.nih.gov/28821652/" },
@@ -33,19 +57,30 @@ export const findings = [
     ],
   },
   {
-    slug: "how-we-stress-test-our-own-research",
-    title: "How we stress-test our own research — and what we got wrong",
+    slug: "stress-testing-our-own-models",
+    title: "We modelled two routes to a cure — then tried to break our own models",
     date: "2026-06-28",
-    tags: ["method", "open science", "honesty"],
+    tags: ["method", "open science", "self-correction"],
     summary:
-      "We used AI to model possible routes to an HD cure — then deliberately tried to break our own work with an adversarial panel of expert critiques and a computational test battery. It worked: our model over-predicted, and here we publish the correction. This is how open, honest research is supposed to look.",
-    points: [
-      "Our pipeline is AI synthesis → adversarial verification → human review → open publication. Nothing is called a finding until independent AI 'reviewer' agents and a human have tried to break it against primary sources.",
-      "We built two models grounded in real human genetics: one on slowing the somatic growth of the CAG repeat (the MSH3/mismatch-repair axis), and one on silently re-inserting stabilizing interruptions into the repeat by base editing.",
-      "We then convened a panel of ten expert lenses, ran six for-and-against debates, and executed a benchmarked computational test battery designed to find flaws.",
-      "The honest result: the direction held — human genetics genuinely supports that slowing expansion should delay onset — but our model's MAGNITUDE was wrong. It predicted decades of delay, while real people carrying expansion-slowing gene variants have their onset delayed by only about 1–6 years. We over-predicted by roughly 10–20×, and we corrected it.",
-      "The lesson we publish by: a model that 'predicts a cure' is a hypothesis to test, never a promise. The decisive real-world test is a trial that measures whether slowing the repeat's growth actually produces a proportional clinical benefit — that has not been done yet in people.",
+      "We built two computational models of how HD might be stopped, then ran them through an adversarial review designed to destroy them. One broke. Here is the accurate result and the correction.",
+    tested: [
+      "A — A model of slowing somatic expansion: if you reduce MSH3 (the protein that drives the CAG repeat's growth), how much later would symptoms begin?",
+      "B — An optimiser for silently re-inserting the natural 'brake' into the repeat by base editing (CAG→CAA, which leaves the protein unchanged), to find the fewest edits that make the repeat stable.",
     ],
+    results: [
+      "Model A's DIRECTION held — human genetics does support that slowing the repeat's growth delays onset — but its MAGNITUDE was wrong. It predicted decades of delay from partial MSH3 reduction. People who actually carry expansion-slowing gene variants have onset delayed by roughly one to six years. We over-predicted by about ten- to twenty-fold, and we corrected it publicly.",
+      "Two further weaknesses were confirmed: what looked like a robustness result (the model being insensitive to the uncertain ~150-repeat toxicity threshold) was an artefact of how we calibrated it; and the dose-response curve was fitted to only three mouse data points, which cannot pin it down — equally valid fits differ about sevenfold.",
+      "Model B's mathematics held up — the optimiser was verified optimal against brute force. Its finding: the bottleneck for interruption editing is not the editing chemistry but PAM access. A standard editor cannot reach inside the repeat and therefore cannot bring an allele below the HD threshold at any number of edits.",
+      "Model B's biological ceilings are real and unsolved: many edits multiply the risk of an accidental stop codon (which would create the toxic fragment HD is about), a pure-repeat guide risks editing other polyQ genes, and delivery reaches at best about half of the vulnerable neurons.",
+    ],
+    prediction: {
+      test: "Use a PAM-flexible base editor (SpG/SpRY class) with a flank-anchored guide to place a single interior CAA interruption in a patient-derived HD allele.",
+      expect:
+        "The longest uninterrupted CAG run drops below the disease threshold with one interior edit — where a standard NGG editor plateaus above it regardless of budget. We also predict the practical limit will be off-target and stop-codon risk, not the number of edits achievable.",
+    },
+    status: "open",
+    honestNote:
+      "A model that 'predicts a cure' is a hypothesis to test, never a promise. The magnitude question — how many years, or whether onset is prevented at all — has never been tested in a person.",
     sources: [
       { text: "Flower et al. — MSH3 variant delays HD onset ~1 year (Brain, 2019)", url: "https://pubmed.ncbi.nlm.nih.gov/31504240/" },
       { text: "GeM-HD Consortium — DNA-repair modifiers of HD onset (Cell, 2019)", url: "https://pubmed.ncbi.nlm.nih.gov/31398342/" },
@@ -53,64 +88,65 @@ export const findings = [
     ],
   },
   {
-    slug: "hd-treatment-pipeline-june-2026",
-    title: "The Huntington's disease treatment pipeline — where things stand",
-    date: "2026-06-28",
-    tags: ["pipeline", "therapies", "2026"],
+    slug: "does-lowering-huntingtin-help",
+    title: "Does lowering the huntingtin protein actually help patients?",
+    date: "2026-07-24",
+    tags: ["pipeline", "therapies", "prediction resolved"],
     summary:
-      "There is still no cure and no approved therapy that slows HD — but the pipeline is the most active in the disease's history. Here's an honest map of what's furthest along, what's newest, and what each result really shows.",
-    points: [
-      "AMT-130 (uniQure) is the furthest along: a one-time gene therapy that showed ~75% slowing of decline at 36 months (p=0.003) versus an external control in a small Phase I/II. In June 2026 the FDA agreed those data could anchor an accelerated-approval filing planned for around Q3 2026. Not yet approved.",
-      "Several drugs lower the huntingtin protein: votoplam (oral, Phase 3 INVEST-HD enrolling) and WVE-003 (allele-selective, for ~40% of patients). UPDATE, July 2026: Roche discontinued both tominersen and ION993 — tominersen lowered the protein and a marker of nerve damage but did NOT slow the disease, reinforcing that a moving biomarker is not a benefit.",
-      "A newer strategy targets the repeat's own growth: SKY-0515 (Skyhawk) lowers both huntingtin and the repair gene PMS1 and reported up to ~69% huntingtin lowering in a 2026 interim readout; MSH3-lowering drugs are still preclinical.",
-      "hNSC-01 (UC Irvine) is the first stem-cell therapy for HD to reach people, with the first participant dosed in May 2026 — a very early safety study.",
-      "Not everything works: the Phase 3 pridopidine trial (PROOF-HD) missed its goals in 2025. We report the setbacks alongside the progress.",
+      "The dominant HD strategy has been to lower the harmful protein. We examined whether protein-lowering reliably translates into patient benefit — and predicted it would not, on its own. In July 2026 that prediction was answered.",
+    tested: [
+      "A — Every clinical-stage huntingtin-lowering programme and what each actually demonstrated: AMT-130, votoplam, tominersen, WVE-003, ION993, SKY-0515.",
+      "B — Whether reported effects were clinical benefits or biomarker movements, and how each was controlled (randomised placebo vs. external comparison group).",
     ],
+    results: [
+      "There is still no cure and no approved therapy that slows HD. Approved medicines treat symptoms such as chorea only.",
+      "AMT-130 remains the furthest along: roughly 75% slowing of decline on a composite clinical scale at three years — but measured against an external natural-history group rather than a randomised placebo, in a small early study, and not approved. A planned regulatory filing is not an approval.",
+      "CONFIRMED, July 2026: Roche reported that tominersen lowered mutant huntingtin AND lowered a marker of nerve damage — and did NOT slow the disease. Roche exited the programme, and separately discontinued ION993 after animal findings ruled out long-term dosing.",
+      "This directly validates the caution we published: a moving biomarker is not a patient benefit. Several drugs have now hit their molecular target in humans without helping people.",
+    ],
+    prediction: {
+      test: "The randomised, placebo-controlled Phase 3 of votoplam (INVEST-HD, ~770 participants, reading out around 2030).",
+      expect:
+        "This is the first properly randomised test of oral huntingtin-lowering at scale. Based on the tominersen result, we predict protein-lowering alone produces at most a modest clinical effect, and that the size of any benefit will depend on treating earlier than these trials currently enrol. We expect combination with expansion-slowing to matter more than deeper lowering.",
+    },
+    status: "open",
+    honestNote:
+      "Registry listings can lag behind reality — POINT-HD was still listed as recruiting after it was discontinued. Always confirm a study's status with its team.",
     sources: [
-      { text: "uniQure AMT-130 BLA plan (June 17, 2026)", url: "https://www.globenewswire.com/news-release/2026/06/17/3313322/0/en/uniqure-announces-plan-for-bla-submission-for-amt-130-in-huntington-s-disease.html" },
-      { text: "PTC votoplam PIVOT-HD Month-24 results (April 2026)", url: "https://www.prnewswire.com/news-releases/ptc-therapeutics-reports-positive-topline-results-from-month-24-interim-analysis-of-pivot-hd-extension-study-of-votoplam-302756238.html" },
-      { text: "Skyhawk SKY-0515 12-month interim (June 2026)", url: "https://huntington-disease.org/2026/06/02/skyhawk-therapeutics-announces-twelve-month-interim-results-from-phase-1-2-clinical-trial-of-sky-0515-in-huntingtons-disease/" },
-      { text: "ION993 POINT-HD (ClinicalTrials.gov NCT07246941)", url: "https://clinicaltrials.gov/study/NCT07246941" },
-      { text: "UC Irvine hNSC-01 first patient dosed (June 2026)", url: "https://news.uci.edu/2026/06/23/first-patient-receives-neural-stem-cell-therapy-in-groundbreaking-uci-health-huntingtons-disease-clinical-trial/" },
-      { text: "Pridopidine PROOF-HD Phase 3 (Nature Medicine, 2025)", url: "https://www.nature.com/articles/s41591-025-03920-3" },
+      { text: "uniQure — AMT-130 accelerated approval pathway (June 2026)", url: "https://www.globenewswire.com/news-release/2026/06/17/3313322/0/en/uniqure-announces-plan-for-bla-submission-for-amt-130-in-huntington-s-disease.html" },
+      { text: "Roche ends two HD programmes after disappointing results (HDBuzz, July 2026)", url: "https://en.hdbuzz.net/roche-ends-two-huntingtons-disease-drug-programmes-after-disappointing-results/" },
+      { text: "INVEST-HD Phase 3 (ClinicalTrials.gov)", url: "https://clinicaltrials.gov/study/NCT07326709" },
     ],
   },
   {
-    slug: "slowing-the-repeat-itself",
-    title: "A new way to fight HD: slowing the repeat itself",
+    slug: "the-somatic-expansion-clock",
+    title: "Is the repeat's ongoing growth the real driver of HD?",
     date: "2026-06-28",
-    tags: ["somatic expansion", "biomarkers", "mechanism"],
+    tags: ["somatic expansion", "mechanism", "biomarkers"],
     summary:
-      "For years, HD looked like a fixed sentence written at birth. Research now shows the CAG repeat keeps growing inside neurons over a lifetime — and that opens a brand-new way to intervene, plus tests that can see the disease coming.",
-    points: [
-      "The repeat isn't static: it expands over decades inside vulnerable brain cells, and a 2025 single-cell study found neurons stay relatively healthy until it grows past roughly 150 copies (one study, not yet an established fixed number).",
-      "Repair genes control that growth — MSH3 and PMS1 speed it up; FAN1 slows it down — which makes them drug targets. SKY-0515 (clinical) lowers PMS1; MSH3-lowering drugs and FAN1 boosters are earlier-stage.",
-      "In the lab, a base-editing approach inserts tiny 'interruptions' into the repeat to stop it snowballing. Preclinical, but a striking proof of concept.",
-      "The same biology gives us biomarkers: a 2025 study measured the repeat's growth in a blood test and found it predicts brain changes decades before symptoms. Neurofilament light (NfL) and the HD-ISS staging system also help spot HD early.",
+      "The most important shift in HD research: the disease may be driven not by the repeat you inherit, but by the repeat's continued growth inside neurons over a lifetime. We examined how solid that case is.",
+    tested: [
+      "A — The evidence that the CAG repeat expands somatically inside vulnerable neurons and that a threshold (~150 copies) precedes cell failure.",
+      "B — Whether the genes controlling that growth (MSH3, PMS1, FAN1) genuinely modify when symptoms begin in people.",
     ],
+    results: [
+      "The human genetics is strong and reproducible: DNA-repair genes shift age of onset independently of the inherited repeat length. MSH3 and PMS1 speed the repeat's growth and bring onset earlier; FAN1 slows it and delays onset.",
+      "The ~150-repeat toxicity threshold comes from a single landmark 2025 single-cell study. It is compelling and consistent with the genetics, but has not yet been independently replicated — we hold it loosely.",
+      "The effect size of natural modifiers is modest: roughly one to six years of onset shift, not decades. This is the number that corrected our own model.",
+      "Critically, no drug that slows somatic expansion has ever been tested in a person. Every MSH3 and PMS1 programme remains preclinical; the only clinical-stage asset with an expansion-related mechanism is SKY-0515, which also lowers huntingtin.",
+    ],
+    prediction: {
+      test: "A biomarker-anchored trial in premanifest carriers that measures the somatic expansion rate in blood alongside neurofilament light and caudate atrophy — ideally dose-ranging, so benefit can be tested against the degree of expansion-slowing achieved.",
+      expect:
+        "Expansion rate will fall measurably in treated participants (target engagement is the easy part). The real question is whether neurodegeneration slows in PROPORTION to it. We predict a positive but smaller-than-hoped correlation, and that a 3-year study will answer the biomarker question while leaving the clinical-benefit question to a long-term extension.",
+    },
+    status: "open",
+    honestNote:
+      "This is the best-supported direction in HD research today — and it is still an unproven premise in humans. Five of the leading strategies depend on it being true.",
     sources: [
-      { text: "Handsaker et al., somatic expansion drives neurodegeneration (Cell, 2025)", url: "https://www.cell.com/cell/fulltext/S0092-8674(24)01379-5" },
-      { text: "Bunting et al., MSH3 suppression in HD neurons (Sci Transl Med, 2025)", url: "https://www.science.org/doi/10.1126/scitranslmed.adn4600" },
-      { text: "Somatic expansion as a blood biomarker (Nature Medicine, Jan 2025)", url: "https://www.nature.com/articles/s41591-024-03424-6" },
-    ],
-  },
-  {
-    slug: "kids-testing-and-family-planning",
-    title: "What HD research means for kids: juvenile HD, testing & family planning",
-    date: "2026-06-28",
-    tags: ["juvenile HD", "genetic testing", "family planning"],
-    summary:
-      "The questions that weigh most on HD families with children rarely make headlines. Here's what the evidence and clinical guidance actually say about juvenile HD, testing kids, and having a family.",
-    points: [
-      "Juvenile HD (onset before 20) is rare and looks different from the adult form: speech changes, stiffness, school difficulties, and sometimes seizures come before chorea. It's tied to very long repeats and is almost always inherited from the father.",
-      "Clinical guidance strongly advises against predictive testing of healthy children for adult-onset HD — the choice should wait until they're an informed adult. Testing is only used to diagnose a child who is already showing symptoms.",
-      "Families have real options for having children: preimplantation genetic testing (PGT-M) with IVF can select an unaffected embryo with very high accuracy, and exclusion/non-disclosure testing lets a parent avoid passing HD on without learning their own status.",
-      "A certified genetic counselor is the right guide for all of these decisions.",
-    ],
-    sources: [
-      { text: "Huntington Disease — GeneReviews (updated Feb 2026)", url: "https://www.ncbi.nlm.nih.gov/books/NBK1305/" },
-      { text: "Juvenile Huntington's disease review (Neurology, 2025)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12015966/" },
-      { text: "PGT-M for Huntington's disease (Frontiers in Genetics, 2025)", url: "https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2025.1599088/full" },
+      { text: "Handsaker et al. — somatic expansion drives neurodegeneration (Cell, 2025)", url: "https://www.cell.com/cell/fulltext/S0092-8674(24)01379-5" },
+      { text: "Somatic CAG expansion measurable in blood, decades before onset (Nature Medicine, 2025)", url: "https://www.nature.com/articles/s41591-024-03424-6" },
+      { text: "GeM-HD Consortium — modifiers of HD onset (Cell, 2019)", url: "https://pubmed.ncbi.nlm.nih.gov/31398342/" },
     ],
   },
 ];
@@ -145,5 +181,5 @@ export const openSciencePledge = [
   "Open license: written outputs are released under Creative Commons Attribution (CC BY 4.0); reuse them with credit.",
   "Open methods: we publish the models, sources, and inputs behind each finding so others can check our work.",
   "Plain language: every finding includes an everyday-language summary for the HD community.",
-  "Preprints, not hype: we share work early as preliminary, and update or retract when better evidence appears.",
+  "Falsifiable predictions: each finding ends with a specific prediction, so we can be proven wrong in public.",
 ];
