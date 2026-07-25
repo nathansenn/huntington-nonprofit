@@ -44,10 +44,10 @@ export const therapeuticPrograms = [
     name: "ION993 (RG6496)",
     sponsor: "Roche / Ionis",
     approach: "Next-generation allele-selective ASO that targets only the mutant huntingtin.",
-    status: "trial",
-    statusLabel: "Phase 1 recruiting",
+    status: "paused",
+    statusLabel: "Discontinued (July 2026)",
     detail:
-      "A successor to tominersen designed to silence only the mutant copy of the gene (by targeting a marker carried with the expanded allele), aiming to spare the healthy protein and improve safety. Its first-in-human Phase 1 study (POINT-HD) began recruiting in late 2025. Very early — there are no efficacy results yet.",
+      "A successor to tominersen designed to silence only the mutant copy of the gene, aiming to spare the healthy protein. Its first-in-human study began in late 2025, but Roche discontinued the program in July 2026 after animal findings ruled out long-term dosing. Participants already enrolled continue in safety follow-up. Some trial registry pages may still show it as recruiting — that listing is out of date.",
   },
   {
     name: "hNSC-01 (stem-cell therapy)",
@@ -71,10 +71,10 @@ export const therapeuticPrograms = [
     name: "Tominersen",
     sponsor: "Roche / Ionis",
     approach: "ASO that lowers total huntingtin, delivered into the spinal fluid.",
-    status: "trial",
-    statusLabel: "Phase 2 ongoing",
+    status: "paused",
+    statusLabel: "Discontinued (July 2026)",
     detail:
-      "An earlier Phase 3 trial was halted in 2021 after an interim review found no benefit, but a redesigned Phase 2 study (GENERATION HD2) in earlier-stage patients is ongoing; in 2025 it was streamlined to its higher dose. As of mid-2026 it is still blinded with no results yet — a key test of whether dose and timing make the difference.",
+      "An earlier Phase 3 trial was halted in 2021 after an interim review found no benefit. A redesigned Phase 2 study (GENERATION HD2) tested a lower dose in earlier-stage patients — and in July 2026 reported that while it did lower mutant huntingtin and a marker of nerve damage, it did NOT slow the disease. Roche has exited the program. It is the clearest lesson in HD research: moving a biomarker is not the same as helping a patient.",
   },
   {
     name: "Symptomatic medicines",

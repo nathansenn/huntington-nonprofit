@@ -918,3 +918,72 @@ button:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Trial finder ---------- */
+.finder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-bottom: 30px;
+}
+.finder-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.finder-field > span {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+.finder-field select {
+  font: inherit;
+  font-size: 0.97rem;
+  color: var(--ink);
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  min-height: 44px;
+  cursor: pointer;
+}
+.finder-field select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.finder-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.finder-summary strong {
+  font-size: 1.05rem;
+  color: var(--brand-deep);
+}
+.finder-results {
+  display: grid;
+  gap: 20px;
+}
+.trial-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+}
+.trial-card p {
+  color: var(--ink-soft);
+  font-size: 0.97rem;
+}
+.trial-elig {
+  background: var(--brand-soft);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 0.93rem !important;
+  color: var(--ink) !important;
+}
