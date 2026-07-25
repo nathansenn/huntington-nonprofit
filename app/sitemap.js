@@ -7,6 +7,7 @@ const routes = [
   { path: "/research", priority: 0.8, changeFrequency: "weekly" },
   { path: "/blog/the-honest-math-of-hope", priority: 0.8, changeFrequency: "monthly" },
   { path: "/trials", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/engine", priority: 0.7, changeFrequency: "monthly" },
   { path: "/resources", priority: 0.7, changeFrequency: "monthly" },
   { path: "/get-involved", priority: 0.6, changeFrequency: "monthly" },
   { path: "/about", priority: 0.5, changeFrequency: "monthly" },

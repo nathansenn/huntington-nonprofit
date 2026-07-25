@@ -1,0 +1,65 @@
+{
+  "$comment": "Public prediction ledger. Every published prediction is recorded here with the date it was made, so it can be scored later and our calibration tracked honestly. Status: open | confirmed | refuted | partly-confirmed. Run .claude/workflows/hd-score-predictions.js to check open predictions against new evidence.",
+  "predictions": [
+    {
+      "id": "biomarker-not-benefit",
+      "date": "2026-06-28",
+      "findingSlug": "does-lowering-huntingtin-help",
+      "test": "A trial that lowers mutant huntingtin substantially and measures clinical progression.",
+      "expect": "Lowering the protein alone will not reliably produce clinical benefit; a moving biomarker is not a patient benefit.",
+      "status": "confirmed",
+      "resolvedDate": "2026-07-24",
+      "resolution": "Roche reported that tominersen (GENERATION HD2) lowered mutant huntingtin AND neurofilament light, but did NOT slow disease progression; the programme was discontinued.",
+      "sources": [
+        "https://en.hdbuzz.net/roche-ends-two-huntingtons-disease-drug-programmes-after-disappointing-results/"
+      ]
+    },
+    {
+      "id": "expansion-magnitude",
+      "date": "2026-06-28",
+      "findingSlug": "stress-testing-our-own-models",
+      "test": "Compare our model's predicted onset delay from partial MSH3 reduction against the observed onset shift in people carrying natural expansion-slowing variants.",
+      "expect": "Our model predicted decades of delay; the human modifier effect is roughly 1-6 years, so our model over-predicts by roughly 10-20x.",
+      "status": "confirmed",
+      "resolvedDate": "2026-06-28",
+      "resolution": "Confirmed against human modifier genetics (Flower et al. 2019; GeM-HD). We published the correction and retracted the magnitude claim.",
+      "sources": ["https://pubmed.ncbi.nlm.nih.gov/31504240/"]
+    },
+    {
+      "id": "pam-flexible-editor",
+      "date": "2026-06-28",
+      "findingSlug": "stress-testing-our-own-models",
+      "test": "Use a PAM-flexible base editor (SpG/SpRY class) with a flank-anchored guide to place a single interior CAA interruption in a patient-derived HD allele.",
+      "expect": "The longest uninterrupted CAG run drops below the disease threshold with one interior edit, where a standard NGG editor plateaus above it at any budget. The practical limit will be off-target and stop-codon risk, not edit count.",
+      "status": "open",
+      "sources": ["https://www.nature.com/articles/s41588-025-02172-8"]
+    },
+    {
+      "id": "repurposing-delivery-blocker",
+      "date": "2026-07-24",
+      "findingSlug": "drug-repurposing-search",
+      "test": "Give a peripherally-dosed analogue of naphthyridine-azaquinolone chronically to HD knock-in mice and measure the striatal CAG tract by long-read sequencing.",
+      "expect": "Delivery, not mechanism, will be the failure point; the first peripheral analogues will fall short of the brain concentration that worked on direct infusion.",
+      "status": "open",
+      "sources": ["https://www.nature.com/articles/s41588-019-0575-8"]
+    },
+    {
+      "id": "invest-hd-modest",
+      "date": "2026-07-24",
+      "findingSlug": "does-lowering-huntingtin-help",
+      "test": "The randomised, placebo-controlled Phase 3 of votoplam (INVEST-HD, ~770 participants, reading out around 2030).",
+      "expect": "Protein-lowering alone produces at most a modest clinical effect; timing (treating earlier) and combination with expansion-slowing will matter more than deeper lowering.",
+      "status": "open",
+      "sources": ["https://clinicaltrials.gov/study/NCT07326709"]
+    },
+    {
+      "id": "expansion-proportionality",
+      "date": "2026-06-28",
+      "findingSlug": "the-somatic-expansion-clock",
+      "test": "A dose-ranging biomarker-anchored trial in premanifest carriers measuring blood somatic expansion rate alongside NfL and caudate atrophy.",
+      "expect": "Expansion rate falls measurably (target engagement is the easy part), but neurodegeneration slows less than proportionally; a 3-year study answers the biomarker question and leaves clinical benefit to a long-term extension.",
+      "status": "open",
+      "sources": ["https://www.nature.com/articles/s41591-024-03424-6"]
+    }
+  ]
+}
