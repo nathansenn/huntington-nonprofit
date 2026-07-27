@@ -13,6 +13,8 @@
     "engine:validate": "node research-engine/grade.mjs --validate",
     "engine:grade": "node research-engine/grade.mjs",
     "engine:calibration": "node research-engine/calibration.mjs",
+    "engine:credits": "node research-engine/credits.mjs",
+    "engine:watchdog": "node research-engine/trial-watchdog.mjs",
     "engine:check": "npm run engine:validate && npm run engine:calibration && npm test"
   },
   "dependencies": {

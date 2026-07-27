@@ -1,0 +1,73 @@
+{
+  "$comment": "Append-only log of every automated research run. Written by research-engine/record-run.mjs, read by credits.mjs and the public /log page. This is the evidence trail that shows what the AI credits actually produced.",
+  "runs": [
+    {
+      "id": "2026-06-28-initial-research",
+      "date": "2026-06-28",
+      "workflow": "hd-deep-research",
+      "trigger": "manual",
+      "tokens": 493769,
+      "summary": "Initial deep research across seven mechanistic axes; established the somatic-expansion framing, mapped the therapy pipeline, and produced the first ranked map of routes toward a cure.",
+      "outputs": {
+        "verifiedChanges": 7,
+        "findingsPublished": 2,
+        "siteCorrections": 4
+      }
+    },
+    {
+      "id": "2026-06-28-model-audit",
+      "date": "2026-06-28",
+      "workflow": "hd-model-audit",
+      "trigger": "manual",
+      "tokens": 682186,
+      "summary": "Adversarial panel stress-tested our own two models. Found the expansion model over-predicted onset delay by roughly 10-20x versus real human modifier effects. Correction published.",
+      "outputs": {
+        "verifiedChanges": 6,
+        "findingsPublished": 1,
+        "siteCorrections": 2,
+        "predictionsScored": 1
+      }
+    },
+    {
+      "id": "2026-07-24-repurposing-and-trials",
+      "date": "2026-07-24",
+      "workflow": "hd-repurposing-and-trials",
+      "trigger": "manual",
+      "tokens": 898158,
+      "summary": "Drug-repurposing search plus registry-verified trial landscape. Found no viable repurposing candidate (7 already failed in HD). CRITICAL: caught that Roche discontinued tominersen and ION993 in July 2026 while a registry still listed POINT-HD as recruiting.",
+      "outputs": {
+        "verifiedChanges": 9,
+        "findingsPublished": 1,
+        "siteCorrections": 5,
+        "safetyIssuesCaught": 2
+      }
+    },
+    {
+      "id": "2026-07-25-benchmark",
+      "date": "2026-07-25",
+      "workflow": "hd-benchmark-groundtruth",
+      "trigger": "manual",
+      "tokens": 949275,
+      "summary": "Built and adversarially verified the 24-item ground-truth benchmark, including 10 hallucination traps and 12 safety-critical items. Multiple drafted items were corrected or rejected during verification.",
+      "outputs": {
+        "verifiedChanges": 24,
+        "safetyIssuesCaught": 12
+      }
+    },
+    {
+      "id": "2026-07-25-surveillance-01",
+      "date": "2026-07-25",
+      "workflow": "hd-surveillance",
+      "trigger": "scheduled",
+      "tokens": 924334,
+      "summary": "First scheduled surveillance sweep. Caught three urgent errors on our own site: we described FALCON-HD as both 'recruiting' and 'fully enrolled', listed Georgia the country in an 'Americas cohort' (which US families misread as the state), and showed Canada as recruiting when its only site had not opened. Also found PRECISE-HD — a new pridopidine Phase 3 recruiting in the US — which our site did not mention at all while describing pridopidine only as a failure. Independently re-confirmed that a registry still lists the discontinued POINT-HD as recruiting.",
+      "outputs": {
+        "verifiedChanges": 16,
+        "siteCorrections": 4,
+        "findingsPublished": 1,
+        "predictionsScored": 0,
+        "safetyIssuesCaught": 3
+      }
+    }
+  ]
+}
