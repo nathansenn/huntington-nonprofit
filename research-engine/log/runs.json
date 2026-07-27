@@ -68,6 +68,21 @@
         "predictionsScored": 0,
         "safetyIssuesCaught": 3
       }
+    },
+    {
+      "id": "2026-07-27-watchdog-01",
+      "date": "2026-07-27",
+      "workflow": "trial-watchdog",
+      "trigger": "scheduled",
+      "tokens": 0,
+      "summary": "Registry watchdog re-check of all 12 published studies. Zero critical mismatches. One correction: our PRECISE-HD entry said only that the registry listed no sites — the registry in fact still reads 'not yet recruiting' and has not been updated since June 2, 2026, while the sponsor says US recruitment has begun. Rewrote the entry to state that the sponsor and the registry disagree, and added the sponsor's listed contact. Costs no AI credits.",
+      "outputs": {
+        "verifiedChanges": 12,
+        "siteCorrections": 1,
+        "findingsPublished": 0,
+        "predictionsScored": 0,
+        "safetyIssuesCaught": 0
+      }
     }
   ]
 }
