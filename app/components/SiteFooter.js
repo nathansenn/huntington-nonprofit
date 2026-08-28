@@ -35,6 +35,7 @@ export default function SiteFooter() {
             <Link href="/engine">How We Work</Link>
             <Link href="/log">Research Log</Link>
             <Link href="/resources">Resources</Link>
+            <Link href="/blog">Blog</Link>
             <Link href="/get-involved">Get Involved</Link>
             <Link href="/about">About &amp; Editorial Policy</Link>
           </div>
